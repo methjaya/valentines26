@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        :root {
+            --romantic-red: #c9184a;
+            --deep-red: #800f2f;
+            --soft-pink: #ffb3c1;
+            --cream: #fff5f5;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(201, 24, 74, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #ff8fa3 0%, #ff4d6d 50%, #800f2f 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            color: var(--deep-red);
+        }
+
+        /* Heart Animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: white;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+            animation: float 6s infinite linear;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Romantic Glass Card */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 3rem 1.5rem;
+            border-radius: 40px;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(201, 24, 74, 0.1);
+            text-align: center;
+            z-index: 10;
+            max-width: 90%;
+            width: 480px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.01em;
+            line-height: 1.4;
+            color: var(--deep-red);
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 60px;
+            align-items: center;
+            position: relative;
+        }
+
+        .btn {
+            height: 55px;
+            min-width: 120px;
+            padding: 0 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, var(--romantic-red), var(--deep-red));
+            color: white;
+            box-shadow: 0 10px 20px rgba(201, 24, 74, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 15px 25px rgba(201, 24, 74, 0.5);
+        }
+
+        #noBtn {
+            background-color: #f8f9fa;
+            color: #4a4a4a;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Footer Signature - Fixed and Visible */
+        .footer {
+            margin: 20px 0;
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: white;
+            font-weight: 500;
+            z-index: 20;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal / Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 0, 10, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            max-width: 90%;
+            width: 450px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            animation: heartPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid var(--soft-pink);
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .modal-content h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--romantic-red);
+            margin: 15px 0;
+            line-height: 1.4;
+        }
+
+        .modal-content p {
+            font-size: 1.1rem;
+            color: var(--deep-red);
+            margin-bottom: 25px;
+        }
+
+        .close-btn {
+            padding: 14px 45px;
+            background: var(--romantic-red);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: var(--deep-red);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="card">
+        <div style="font-size: 4rem; margin-bottom: 20px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));">❤️</div>
+        <h1>Will you be my Valentine Mage Chutibatichchiiiii?</h1>
+        <div class="button-group">
+            <button class="btn" id="yesBtn">Yes</button>
+            <button class="btn" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        made with love by your soulmate, Sahansa ❤️
+    </div>
+
+    <!-- Yes Modal -->
+    <div class="modal-overlay" id="yesModal">
+        <div class="modal-content">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=crop" alt="Romantic Celebration">
+            <h2>yeahhhhhh I knew you would my love... ❤️</h2>
+            <p>Ummmmmmmiyah..... I love you so much!</p>
+            <button class="close-btn" onclick="closeModals()">Yay! ✨</button>
+        </div>
+    </div>
+
+    <!-- No Modal -->
+    <div class="modal-overlay" id="noModal">
+        <div class="modal-content">
+            <!-- Cat pointing gun meme -->
+            <img src="https://media.tenor.com/PAnY_1F6V7YAAAAM/cat-gun.gif" alt="Cat with gun" style="height: 200px; object-fit: contain;">
+            <h2 style="color: #333;">Wait... What? 🔫😼</h2>
+            <p>No no... go back and say yes right now!</p>
+            <button class="close-btn" style="background: #333;" onclick="closeModals()">Okay, sorry! 🏃‍♂️</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const yesModal = document.getElementById('yesModal');
+        const noModal = document.getElementById('noModal');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // 1. Create Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // 2. The "No" Button runaway logic
+        const moveNoButton = () => {
+            const padding = 60;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.zIndex = '1000';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // 3. Button Clicks
+        yesBtn.addEventListener('click', () => {
+            yesModal.style.display = 'flex';
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 20);
+            }
+        });
+
+        noBtn.addEventListener('click', () => {
+            noModal.style.display = 'flex';
+        });
+
+        // 4. Close functions
+        function closeModals() {
+            yesModal.style.display = 'none';
+            noModal.style.display = 'none';
+            noBtn.style.position = 'static';
+        }
+    </script>
+</body>
+</html>
